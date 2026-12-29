@@ -1,0 +1,5 @@
+.item{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item div{margin-right:auto}
+.item small{display:block;color:#5b6862}
+.item button,.qty button{min-width:36px;height:36px;padding:0 10px;border:1px solid var(--green);background:none;color:var(--green);border-radius:6px;cursor:pointer;font-weight:700}
+.item button:hover,.qty button:hover{background:var(--green);color:#fff}
