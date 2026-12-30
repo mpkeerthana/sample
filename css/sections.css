@@ -1,3 +1,0 @@
-section{padding:60px 5%;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;border-top:1px solid var(--line)}
-footer{background:var(--green);color:#fff;padding:40px 5%}
-@media(max-width:850px){main{grid-template-columns:1fr}#bill{position:static;max-height:none}}
