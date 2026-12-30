@@ -1,34 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Brass Tumbler Coffee House</title>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/navbar.css">
-<link rel="stylesheet" href="css/hero.css">
-<link rel="stylesheet" href="css/menu.css">
-<link rel="stylesheet" href="css/bill.css">
-<link rel="stylesheet" href="css/sections.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brass Tumbler Coffee House</title>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="navbar"></div>
-<div id="hero"></div>
-<main>
-  <div id="menu-slot"></div>
-  <div id="bill-slot"></div>
-</main>
-<div id="info"></div>
-<script src="js/data.js"></script>
-<script src="js/state.js"></script>
-<script src="js/components/Navbar.js"></script>
-<script src="js/components/Hero.js"></script>
-<script src="js/components/Menu.js"></script>
-<script src="js/components/Bill.js"></script>
-<script src="js/components/PdfBill.js"></script>
-<script src="js/components/Info.js"></script>
-<script src="js/app.js"></script>
+
+  <nav class="navbar">
+    <a href="#" class="brand">
+      <img src="logo.png" alt="The Porch logo" class="logo" width="52" height="52">
+      <span>Brass Tumbler</span>
+    </a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#hours">Hours &amp; Roastery</a>
+      <button type="button" id="theme-toggle" class="theme-toggle">☼ Light</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-logo"><img src="logo.png" alt="The Porch, a place for people, est. 2016"></div>
+    <h1>Small-batch roasts, poured to order.</h1>
+    <p>Single-origin espresso, slow-steeped cold brew, and warm cardamom pastries from our corner roastery—ready for counter pickup or table service.</p>
+    <a href="#menu" class="btn">Explore the Menu</a>
+  </header>
+
+  <main>
+    <div id="menu" class="menu">
+      <h2>Daily Menu</h2>
+
+      <h3>Espresso &amp; Filter</h3>
+      <div class="item">
+        <div class="item-info"><b>Brass Cortado</b><small>Double ristretto with equal parts velvety steamed milk</small></div>
+        <span class="price">$4.50</span>
+        <button type="button" class="add-btn" data-name="Brass Cortado" data-price="4.50">Add</button>
+      </div>
+      <div class="item">
+        <div class="item-info"><b>Single-Origin Pour Over</b><small>Ethiopia Guji, washed — bergamot, white peach, honey</small></div>
+        <span class="price">$5.25</span>
+        <button type="button" class="add-btn" data-name="Single-Origin Pour Over" data-price="5.25">Add</button>
+      </div>
+      <div class="item">
+        <div class="item-info"><b>Oat Milk Flat White</b><small>18g house espresso blend with micro-foamed barista oat milk</small></div>
+        <span class="price">$5.50</span>
+        <button type="button" class="add-btn" data-name="Oat Milk Flat White" data-price="5.50">Add</button>
+      </div>
+
+      <h3>Signature Cold &amp; Tea</h3>
+      <div class="item">
+        <div class="item-info"><b>18-Hour Cold Brew Tonic</b><small>Chilled concentrate over botanical tonic and expressed orange peel</small></div>
+        <span class="price">$5.75</span>
+        <button type="button" class="add-btn" data-name="18-Hour Cold Brew Tonic" data-price="5.75">Add</button>
+      </div>
+      <div class="item">
+        <div class="item-info"><b>Ceremonial Matcha Latte</b><small>First-harvest Uji matcha whisked to order with honey</small></div>
+        <span class="price">$6.00</span>
+        <button type="button" class="add-btn" data-name="Ceremonial Matcha Latte" data-price="6.00">Add</button>
+      </div>
+
+      <h3>Bakery &amp; Morning Pastry</h3>
+      <div class="item">
+        <div class="item-info"><b>Brown Butter Cardamom Knot</b><small>Hand-twisted brioche glazed with freshly cracked green cardamom</small></div>
+        <span class="price">$4.75</span>
+        <button type="button" class="add-btn" data-name="Brown Butter Cardamom Knot" data-price="4.75">Add</button>
+      </div>
+      <div class="item">
+        <div class="item-info"><b>Dark Chocolate Rye Cookie</b><small>Flaky sea salt, stone-ground rye, 70% dark chocolate</small></div>
+        <span class="price">$3.95</span>
+        <button type="button" class="add-btn" data-name="Dark Chocolate Rye Cookie" data-price="3.95">Add</button>
+      </div>
+    </div>
+
+    <aside id="bill" class="order">
+      <h2>Your Order</h2>
+
+      <div id="lines">
+        <div class="row qty">
+          <span>Brass Cortado</span>
+          <button type="button" aria-label="Remove one Brass Cortado">−</button>
+          <span class="count">1</span>
+          <button type="button" aria-label="Add one Brass Cortado">+</button>
+          <b>$4.50</b>
+        </div>
+        <div class="row qty">
+          <span>Brown Butter Cardamom Knot</span>
+          <button type="button" aria-label="Remove one Brown Butter Cardamom Knot">−</button>
+          <span class="count">1</span>
+          <button type="button" aria-label="Add one Brown Butter Cardamom Knot">+</button>
+          <b>$4.75</b>
+        </div>
+      </div>
+
+      <div class="row total"><span>Total</span><span id="tot">$9.25</span></div>
+
+      <input type="text" id="name" placeholder="Your name" aria-label="Your name">
+
+      <fieldset id="service">
+        <legend>Order Service</legend>
+        <label><input type="radio" name="service" value="pickup" checked> Counter Pickup (Ready in 6 mins)</label>
+        <label><input type="radio" name="service" value="dine-in"> Dine-in Ceramic Cup</label>
+      </fieldset>
+
+      <button type="button" id="place-order" class="btn">Place Order</button>
+    </aside>
+  </main>
+
+  <section id="hours" class="info">
+    <div>
+      <h3>Roastery Hours</h3>
+      <p>Mon–Fri: 6:30 AM – 6:00 PM<br>Sat–Sun: 7:30 AM – 7:00 PM</p>
+    </div>
+    <div>
+      <h3>Location</h3>
+      <p>418 Alder Street, Suite B<br>Portland, OR 97204</p>
+    </div>
+    <div>
+      <h3>Weekly Cupping</h3>
+      <p>Fridays at 10:00 AM. Open table tasting of our newest micro-lot harvests.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="brand">Brass Tumbler Coffee House</span>
+    <span>Roasted fresh daily on Alder Street</span>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
